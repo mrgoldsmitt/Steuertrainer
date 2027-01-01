@@ -334,6 +334,12 @@
           <a href="https://www.elster.de/eportal/start" target="_blank" rel="noopener noreferrer" class="btn-primary">${getIcon('externalLink', 16)} Mein ELSTER öffnen</a>
         </div>
 
+        <ol class="elster-checklist">
+          <li><strong>Mein ELSTER öffnen</strong> und dort anmelden (<code>elster.de</code>).</li>
+          <li><strong>Werte unten per Klick kopieren</strong>, in die genannte Anlage/Zeile eintragen und hier abhaken.</li>
+          <li>In Mein ELSTER final prüfen und elektronisch an dein Finanzamt absenden.</li>
+        </ol>
+
         <div class="elster-forms">
           ${elsterForms.map((f) => `
             <details class="elster-form-card" open>
@@ -380,6 +386,15 @@
     if (!root) return;
 
     root.innerHTML = `
+      <details class="howto-box" open>
+        <summary>${getIcon('info', 18)} So funktioniert’s in 3 Schritten (Ablauf, Tresor &amp; ELSTER)</summary>
+        <ol class="howto-steps">
+          <li><strong>Schritte 1–5 ausfüllen:</strong> Gib deine Daten direkt hier ein. Dein Entwurf wird automatisch lokal im Browser gespeichert (auch ohne Konto).</li>
+          <li><strong>Optional im Cloud-Tresor sichern:</strong> Melde dich oben rechts im Tresor an, um genau diesen Entwurf E2E-verschlüsselt für andere Geräte zu speichern oder wieder zu laden.</li>
+          <li><strong>In Schritt 6 an ELSTER übertragen:</strong> Prüfe Erstattung &amp; Spar-Tipps, öffne <strong>Mein ELSTER</strong> und übernimm die Werte per 1-Klick-Kopieren Zeile für Zeile (oder als XML/PDF sichern). <em>Direktes automatisches Absenden ist gesetzlich nur für lizenzierte ERiC-Software zulässig.</em></li>
+        </ol>
+      </details>
+
       <div class="wizard-top-actions">
         <button type="button" class="btn-secondary" id="tw-load-sample">${getIcon('sparkles', 16)} Demo-Fall</button>
         <button type="button" class="btn-secondary" id="tw-reset-draft">${getIcon('trash', 16)} Leeren</button>
@@ -514,7 +529,7 @@
         try {
           await global.TaxVaultCrypto.saveVault({
             savedAt: new Date().toISOString(),
-            version: '1.0.2',
+            version: '1.0.3',
             taxData: formData
           });
           setStatus('Steuerdaten wurden Ende-zu-Ende verschlüsselt in deinem Cloud-Tresor gespeichert.');

@@ -356,10 +356,12 @@
       body.innerHTML = `
         ${msgHtml}
         <p>Angemeldet als <strong>${st.username}</strong>. Dein Schlüssel liegt ausschließlich im Arbeitsspeicher dieses Tabs (AES-256-GCM).</p>
+        <p class="muted-note" style="margin-top:0.35rem;">Der Tresor ist kein eigenes Formular, sondern speichert und lädt deinen aktuellen Entwurf aus dem Modul <strong>Steuererklärung</strong> – Ende-zu-Ende verschlüsselt für alle deine Geräte.</p>
         ${st.updatedAt ? `<p class="muted-note">Letzte Cloud-Sicherung: ${new Date(st.updatedAt).toLocaleString('de-DE')}</p>` : ''}
-        <div class="wizard-action-bar" style="margin-top:1rem;">
-          <button type="button" class="btn-primary" id="v-save-now">${window.getIcon('save', 16)} Aktuellen Stand speichern</button>
-          <button type="button" class="btn-secondary" id="v-load-now">${window.getIcon('download', 16)} Aus Tresor laden</button>
+        <div class="vault-action-grid">
+          <button type="button" class="btn-primary" id="v-save-now">${window.getIcon('save', 16)} Speichern</button>
+          <button type="button" class="btn-secondary" id="v-load-now">${window.getIcon('download', 16)} Laden</button>
+          <button type="button" class="btn-secondary" id="v-goto-wizard">${window.getIcon('calculator', 16)} Steuererklärung</button>
           <button type="button" class="btn-secondary" id="v-logout">${window.getIcon('lock', 16)} Abmelden</button>
         </div>
         <hr style="border-color:var(--card-border); margin:1.25rem 0;">
@@ -377,7 +379,7 @@
         try {
           await window.TaxVaultCrypto.saveVault({
             savedAt: new Date().toISOString(),
-            version: '1.0.0',
+            version: '1.0.3',
             taxData: window.TaxWizard.getData()
           });
           refreshVaultStatusUI();
@@ -399,6 +401,11 @@
         } catch (err) {
           renderVaultDialogBody(`Fehler beim Entschlüsseln: ${err.message}`);
         }
+      });
+
+      document.getElementById('v-goto-wizard').addEventListener('click', () => {
+        document.getElementById('vault-dialog')?.close();
+        setMode('wizard');
       });
 
       document.getElementById('v-logout').addEventListener('click', async () => {
@@ -428,8 +435,10 @@
         <form id="v-unlock-form" style="display:flex; flex-direction:column; gap:0.75rem;">
           <label for="v-unlock-pw">Master-Passwort</label>
           <input type="password" id="v-unlock-pw" required autocomplete="current-password">
-          <button type="submit" class="btn-primary">Tresor entsperren</button>
-          <button type="button" class="btn-secondary" id="v-logout-locked">Abmelden</button>
+          <div class="vault-action-grid">
+            <button type="submit" class="btn-primary">Entsperren</button>
+            <button type="button" class="btn-secondary" id="v-logout-locked">Abmelden</button>
+          </div>
         </form>
       `;
       document.getElementById('v-unlock-form').addEventListener('submit', async (e) => {
@@ -464,9 +473,9 @@
           <label for="v-password">Master-Passwort (mind. 8 Zeichen)</label>
           <input type="password" id="v-password" required minlength="8" autocomplete="current-password">
         </div>
-        <div class="wizard-action-bar">
-          <button type="submit" class="btn-primary" data-action="login">Anmelden &amp; entsperren</button>
-          <button type="button" class="btn-secondary" id="v-register-btn">Neues Konto erstellen</button>
+        <div class="vault-action-grid">
+          <button type="submit" class="btn-primary" data-action="login">Anmelden</button>
+          <button type="button" class="btn-secondary" id="v-register-btn">Konto erstellen</button>
         </div>
       </form>
     `;
@@ -483,7 +492,7 @@
         if (mode === 'register') {
           await window.TaxVaultCrypto.register(user, pw, {
             savedAt: new Date().toISOString(),
-            version: '1.0.0',
+            version: '1.0.3',
             taxData: window.TaxWizard.getData()
           });
           refreshVaultStatusUI();
