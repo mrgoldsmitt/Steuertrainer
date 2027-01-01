@@ -381,8 +381,8 @@
 
     root.innerHTML = `
       <div class="wizard-top-actions">
-        <button type="button" class="btn-secondary" id="tw-load-sample">${getIcon('sparkles', 16)} Demo-Musterfall laden</button>
-        <button type="button" class="btn-secondary" id="tw-reset-draft">${getIcon('trash', 16)} Formular leeren</button>
+        <button type="button" class="btn-secondary" id="tw-load-sample">${getIcon('sparkles', 16)} Demo-Fall</button>
+        <button type="button" class="btn-secondary" id="tw-reset-draft">${getIcon('trash', 16)} Leeren</button>
       </div>
 
       <div id="wizard-status-banner" class="status-banner ${statusMessage ? '' : 'hidden'}" role="status" aria-live="polite">${statusMessage}</div>
@@ -405,10 +405,10 @@
 
         <div class="wizard-footer-nav">
           <button type="button" class="btn-secondary" id="tw-prev" ${currentStep === 1 ? 'disabled' : ''}>${getIcon('chevronLeft', 18)} Zurück</button>
-          <span class="muted-note">Schritt ${currentStep} von ${STEPS.length}</span>
+          <span class="muted-note">Schritt ${currentStep} / ${STEPS.length}</span>
           ${currentStep < STEPS.length
             ? `<button type="button" class="btn-primary" id="tw-next">Weiter ${getIcon('chevronRight', 18)}</button>`
-            : `<button type="button" class="btn-secondary" id="tw-goto-1">Zum Anfang</button>`}
+            : `<button type="button" class="btn-secondary" id="tw-goto-1">Start</button>`}
         </div>
       </div>
     `;
@@ -514,7 +514,7 @@
         try {
           await global.TaxVaultCrypto.saveVault({
             savedAt: new Date().toISOString(),
-            version: '1.0.0',
+            version: '1.0.1',
             taxData: formData
           });
           setStatus('Steuerdaten wurden Ende-zu-Ende verschlüsselt in deinem Cloud-Tresor gespeichert.');

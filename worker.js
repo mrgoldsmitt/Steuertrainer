@@ -151,7 +151,7 @@ export default {
       return jsonResponse({
         ok: true,
         service: 'steuertrainer',
-        version: '1.0.0',
+        version: '1.0.1',
         vaultConfigured: Boolean(env.TAX_VAULT)
       });
     }

@@ -189,7 +189,7 @@
           <h2 class="section-heading" style="margin-bottom:0.25rem;">${getIcon('map', 24)}<span>Stationenlernen</span></h2>
           <p class="muted-note">Abgeschlossen: <strong>${completed} / ${STATIONS.length}</strong> Stationen</p>
         </div>
-        <button type="button" class="btn-secondary" id="st-reset-all">${getIcon('refresh', 16)} Fortschritt zurücksetzen</button>
+        <button type="button" class="btn-secondary" id="st-reset-all">${getIcon('refresh', 16)} Reset</button>
       </div>
       <div class="station-tabs" role="tablist">
         ${STATIONS.map((s, idx) => `

@@ -3,24 +3,25 @@
  * - Statische App-Shell: Cache-First mit Network-Update-Fallback
  * - /api/*: STRIKT Network-Only (niemals Auth- oder Tresordaten cachen!)
  */
-const CACHE_NAME = 'steuertrainer-v1.0.0';
+const CACHE_NAME = 'steuertrainer-v1.0.1';
 const APP_SHELL = [
   '/',
   '/index.html',
-  '/style.css?v=1.0.0',
+  '/style.css?v=1.0.1',
   '/manifest.webmanifest',
-  '/favicon.svg',
-  '/icon-192.svg',
+  '/favicon.svg?v=1.0.1',
+  '/icon-192.svg?v=1.0.1',
   '/icon-512.svg',
-  '/icons.js?v=1.0.0',
-  '/crypto-vault.js?v=1.0.0',
-  '/tax-engine.js?v=1.0.0',
-  '/learn-data.js?v=1.0.0',
-  '/viz.js?v=1.0.0',
-  '/stations.js?v=1.0.0',
-  '/questions.js?v=1.0.0',
-  '/tax-wizard.js?v=1.0.0',
-  '/app.js?v=1.0.0'
+  '/icon-mono.svg',
+  '/icons.js?v=1.0.1',
+  '/crypto-vault.js?v=1.0.1',
+  '/tax-engine.js?v=1.0.1',
+  '/learn-data.js?v=1.0.1',
+  '/viz.js?v=1.0.1',
+  '/stations.js?v=1.0.1',
+  '/questions.js?v=1.0.1',
+  '/tax-wizard.js?v=1.0.1',
+  '/app.js?v=1.0.1'
 ];
 
 self.addEventListener('install', (event) => {

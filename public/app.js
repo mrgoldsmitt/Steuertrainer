@@ -7,6 +7,15 @@
   'use strict';
 
   const THEMES = ['dark', 'light', 'gray', 'dark-gray', 'webuntis', 'mrgoldsmitt-light', 'mrgoldsmitt-dark'];
+  const THEME_LABELS = {
+    dark: 'Dunkel (FLB)',
+    light: 'Hell (FLB)',
+    gray: 'Graustufen',
+    'dark-gray': 'Dunkelgrau',
+    webuntis: 'WebUntis-Stil',
+    'mrgoldsmitt-light': 'MrGoldsmitt Hell',
+    'mrgoldsmitt-dark': 'MrGoldsmitt Dunkel'
+  };
   const MODE_TITLES = {
     learn: 'Lernen',
     viz: 'Simulator',
@@ -29,8 +38,8 @@
     const valid = THEMES.includes(theme) ? theme : 'dark';
     document.documentElement.setAttribute('data-theme', valid);
     localStorage.setItem('steuer_theme', valid);
-    const select = document.getElementById('theme-select');
-    if (select) select.value = valid;
+    const label = document.getElementById('sidebar-theme-label');
+    if (label) label.textContent = `Theme: ${THEME_LABELS[valid] || valid}`;
     const iconWrap = document.getElementById('sidebar-theme-icon');
     if (iconWrap && window.THEME_ICON_SVGS) {
       iconWrap.innerHTML = window.THEME_ICON_SVGS[valid] || window.getIcon('moon', 16);
@@ -515,8 +524,7 @@
       if (currentMode === 'quiz') startQuiz();
     });
 
-    document.getElementById('theme-select').addEventListener('change', (e) => applyTheme(e.target.value));
-    document.getElementById('sidebar-theme-btn').addEventListener('click', cycleTheme);
+    document.getElementById('sidebar-theme-btn')?.addEventListener('click', cycleTheme);
     toggleBtn?.addEventListener('click', () => {
       if (sidebar.classList.contains('open')) closeSidebar();
       else openSidebar();
@@ -542,7 +550,7 @@
       const box = document.getElementById('glossary-box');
       const open = box.classList.toggle('hidden') === false;
       e.currentTarget.setAttribute('aria-expanded', String(open));
-      e.currentTarget.textContent = open ? 'Glossar ausblenden' : 'Glossar anzeigen';
+      e.currentTarget.textContent = open ? 'Glossar aus' : 'Glossar';
     });
 
     document.getElementById('quiz-restart-btn')?.addEventListener('click', startQuiz);
