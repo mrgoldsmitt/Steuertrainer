@@ -8,13 +8,14 @@
   <meta name="theme-color" content="#111111">
   <meta name="color-scheme" content="light dark">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1.0.1">
-  <link rel="apple-touch-icon" href="/icon-192.svg?v=1.0.1">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1.0.2">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=1.0.2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1.0.2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <title>Steuertrainer – Steuern lernen &amp; ELSTER-Assistent</title>
-  <link rel="stylesheet" href="/style.css?v=1.0.1">
+  <link rel="stylesheet" href="/style.css?v=1.0.2">
 </head>
 
 <body>
@@ -29,11 +30,14 @@
       </svg>
     </button>
     <div class="header-title-wrap">
-      <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 2l8 3v6c0 5.5-3.4 9.7-8 11-4.6-1.3-8-5.5-8-11V5l8-3z"></path>
-        <line x1="9" y1="15" x2="15" y2="9"></line>
-        <circle cx="9.5" cy="9.5" r="1"></circle>
-        <circle cx="14.5" cy="14.5" r="1"></circle>
+      <svg class="ui-icon" viewBox="0 0 64 64" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M17 11H37L47 21V53H17V11Z"></path>
+        <path d="M37 11V21H47"></path>
+        <line x1="25" y1="36" x2="39" y2="23"></line>
+        <circle cx="26.5" cy="25" r="2.6"></circle>
+        <circle cx="37.5" cy="34" r="2.6"></circle>
+        <line x1="23" y1="42" x2="41" y2="42"></line>
+        <line x1="23" y1="47" x2="35" y2="47"></line>
       </svg>
       <div>
         <h1 class="header-title">Steuertrainer</h1>
@@ -61,11 +65,14 @@
     </div>
 
     <div class="logo-area">
-      <svg class="ui-icon logo-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 2l8 3v6c0 5.5-3.4 9.7-8 11-4.6-1.3-8-5.5-8-11V5l8-3z"></path>
-        <line x1="9" y1="15" x2="15" y2="9"></line>
-        <circle cx="9.5" cy="9.5" r="1"></circle>
-        <circle cx="14.5" cy="14.5" r="1"></circle>
+      <svg class="ui-icon logo-icon" viewBox="0 0 64 64" width="32" height="32" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M17 11H37L47 21V53H17V11Z"></path>
+        <path d="M37 11V21H47"></path>
+        <line x1="25" y1="36" x2="39" y2="23"></line>
+        <circle cx="26.5" cy="25" r="2.6"></circle>
+        <circle cx="37.5" cy="34" r="2.6"></circle>
+        <line x1="23" y1="42" x2="41" y2="42"></line>
+        <line x1="23" y1="47" x2="35" y2="47"></line>
       </svg>
       <div>
         <h1>Steuertrainer</h1>
@@ -123,7 +130,7 @@
       </button>
       <div class="sidebar-footer-top">
         <span>&copy; 2027 Sebastian Schmidt</span>
-        <button type="button" class="version-badge" id="open-changelog-badge" title="Changelog anzeigen">v1.0.1</button>
+        <button type="button" class="version-badge" id="open-changelog-badge" title="Changelog anzeigen">v1.0.2</button>
       </div>
       <div>
         <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener noreferrer" class="impressum-link">CC BY-NC 4.0 Lizenz (mrgoldsmitt)</a>
@@ -269,7 +276,14 @@
     </div>
     <div class="dialog-body">
       <article class="changelog-entry">
-        <h3>Version 1.0.1 <span class="changelog-tag">Aktuell · 01.01.2027</span></h3>
+        <h3>Version 1.0.2 <span class="changelog-tag">Aktuell · 01.01.2027</span></h3>
+        <ul>
+          <li><strong>Einheitliches Steuer-Logo:</strong> Neues Steuerformular-Symbol mit <code>%</code>-Zeichen einheitlich für Header-Logo, Seitenleiste, Favicon und alle PWA-Icons.</li>
+          <li><strong>Echte PNG-PWA-Icons:</strong> <code>apple-touch-icon.png</code> (180×180), <code>icon-192.png</code> und <code>icon-512.png</code> in Schwarz-Weiß erzeugt, damit iOS/Android kein Ersatz-„S“ mehr anzeigen.</li>
+        </ul>
+      </article>
+      <article class="changelog-entry">
+        <h3>Version 1.0.1 <span class="changelog-date">01.01.2027</span></h3>
         <ul>
           <li><strong>Schwarz-Weißes PWA-Icon:</strong> <code>favicon.svg</code>, <code>icon-192.svg</code>, <code>icon-512.svg</code> und neues <code>icon-mono.svg</code> (monochrome) auf kontrastreiches Schwarz-Weiß umgestellt.</li>
           <li><strong>Theme-Chooser im Footer:</strong> Design-Umschalter aus dem oberen Bereich entfernt und als kompakter Button in den unteren Info-Bereich der Seitenleiste verschoben.</li>
@@ -305,15 +319,15 @@
     <div class="dialog-body" id="vault-dialog-body"></div>
   </dialog>
 
-  <script src="/icons.js?v=1.0.1"></script>
-  <script src="/crypto-vault.js?v=1.0.1"></script>
-  <script src="/tax-engine.js?v=1.0.1"></script>
-  <script src="/learn-data.js?v=1.0.1"></script>
-  <script src="/viz.js?v=1.0.1"></script>
-  <script src="/stations.js?v=1.0.1"></script>
-  <script src="/questions.js?v=1.0.1"></script>
-  <script src="/tax-wizard.js?v=1.0.1"></script>
-  <script src="/app.js?v=1.0.1"></script>
+  <script src="/icons.js?v=1.0.2"></script>
+  <script src="/crypto-vault.js?v=1.0.2"></script>
+  <script src="/tax-engine.js?v=1.0.2"></script>
+  <script src="/learn-data.js?v=1.0.2"></script>
+  <script src="/viz.js?v=1.0.2"></script>
+  <script src="/stations.js?v=1.0.2"></script>
+  <script src="/questions.js?v=1.0.2"></script>
+  <script src="/tax-wizard.js?v=1.0.2"></script>
+  <script src="/app.js?v=1.0.2"></script>
 </body>
 
 </html>

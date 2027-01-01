@@ -514,7 +514,7 @@
         try {
           await global.TaxVaultCrypto.saveVault({
             savedAt: new Date().toISOString(),
-            version: '1.0.1',
+            version: '1.0.2',
             taxData: formData
           });
           setStatus('Steuerdaten wurden Ende-zu-Ende verschlüsselt in deinem Cloud-Tresor gespeichert.');
