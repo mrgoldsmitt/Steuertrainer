@@ -1,0 +1,12 @@
+.git
+.gitignore
+.wrangler
+.dev.vars
+.ai-handoff.md
+.DS_Store
+node_modules
+worker.js
+wrangler.toml
+README.md
+LICENSE
+tests

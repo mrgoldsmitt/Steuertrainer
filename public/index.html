@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Steuertrainer – Interaktive Mobile-First Lernplattform für das deutsche Steuersystem mit Steuererklärungs-Assistent, Mein-ELSTER-Übertragungshilfe und E2E-verschlüsseltem Cloud-Tresor.">
+  <meta name="theme-color" content="#0086cb">
+  <meta name="color-scheme" content="light dark">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1.0.0">
+  <link rel="apple-touch-icon" href="/icon-192.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Steuertrainer – Steuern lernen &amp; ELSTER-Assistent</title>
+  <link rel="stylesheet" href="/style.css?v=1.0.0">
+</head>
+
+<body>
+
+  <!-- Mobile / App Header -->
+  <header class="app-header">
+    <button type="button" class="header-toggle-btn" id="sidebar-toggle-btn" aria-label="Menü umschalten" aria-controls="sidebar" aria-expanded="false">
+      <svg class="ui-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+    <div class="header-title-wrap">
+      <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2l8 3v6c0 5.5-3.4 9.7-8 11-4.6-1.3-8-5.5-8-11V5l8-3z"></path>
+        <line x1="9" y1="15" x2="15" y2="9"></line>
+        <circle cx="9.5" cy="9.5" r="1"></circle>
+        <circle cx="14.5" cy="14.5" r="1"></circle>
+      </svg>
+      <div>
+        <h1 class="header-title">Steuertrainer</h1>
+        <span class="header-subtitle" id="header-subtitle">Lernen</span>
+      </div>
+    </div>
+    <button type="button" class="header-vault-btn" id="header-vault-btn" aria-label="Cloud-Tresor öffnen">
+      <span id="header-vault-icon"></span>
+    </button>
+  </header>
+
+  <!-- Mobile Overlay -->
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <!-- Swipeable Off-Canvas / Fixed Sidebar -->
+  <aside class="sidebar" id="sidebar" aria-label="Navigation und Einstellungen">
+    <div class="sidebar-header-mobile">
+      <h2>Menü</h2>
+      <button type="button" class="close-sidebar-btn" id="sidebar-close-btn" aria-label="Menü schließen">
+        <svg class="ui-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="logo-area">
+      <svg class="ui-icon logo-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2l8 3v6c0 5.5-3.4 9.7-8 11-4.6-1.3-8-5.5-8-11V5l8-3z"></path>
+        <line x1="9" y1="15" x2="15" y2="9"></line>
+        <circle cx="9.5" cy="9.5" r="1"></circle>
+        <circle cx="14.5" cy="14.5" r="1"></circle>
+      </svg>
+      <div>
+        <h1>Steuertrainer</h1>
+        <p>Schule &amp; ELSTER-Praxis</p>
+      </div>
+    </div>
+
+    <div class="control-group" id="slider-container">
+      <label for="level-slider">Wissensniveau</label>
+      <input type="range" id="level-slider" min="1" max="4" value="1" step="1">
+      <div id="level-indicator" class="level-indicator">Anfänger (8./9. Klasse)</div>
+    </div>
+
+    <div class="control-group">
+      <label for="theme-select">Erscheinungsbild</label>
+      <div class="theme-control-box">
+        <button type="button" id="sidebar-theme-btn" class="theme-cycle-btn" title="Design wechseln" aria-label="Design wechseln">
+          <span id="sidebar-theme-icon"></span>
+        </button>
+        <select id="theme-select" class="theme-select" aria-label="Design auswählen">
+          <option value="dark">Dunkel (FLB)</option>
+          <option value="light">Hell (FLB)</option>
+          <option value="gray">Graustufen</option>
+          <option value="dark-gray">Dunkelgrau</option>
+          <option value="webuntis">WebUntis-Stil</option>
+          <option value="mrgoldsmitt-light">MrGoldsmitt Hell</option>
+          <option value="mrgoldsmitt-dark">MrGoldsmitt Dunkel</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label>Module</label>
+      <nav class="nav-container" aria-label="Lernmodule">
+        <button type="button" class="nav-btn active" data-mode="learn">
+          <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>Lernen</span>
+        </button>
+        <button type="button" class="nav-btn" data-mode="viz">
+          <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Simulator</span>
+        </button>
+        <button type="button" class="nav-btn" data-mode="stations">
+          <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+          <span>Stationenlernen</span>
+        </button>
+        <button type="button" class="nav-btn" data-mode="quiz">
+          <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Quiz</span>
+        </button>
+        <button type="button" class="nav-btn nav-btn-highlight" data-mode="wizard">
+          <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
+          <span>Steuererklärung</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="control-group">
+      <button type="button" class="nav-btn vault-sidebar-btn" id="sidebar-vault-btn">
+        <span id="sidebar-vault-icon"></span>
+        <span id="sidebar-vault-label">Cloud-Tresor (E2E)</span>
+      </button>
+      <button type="button" class="nav-btn hidden" id="pwa-install-btn">
+        <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        <span>App installieren</span>
+      </button>
+    </div>
+
+    <footer class="sidebar-footer">
+      <div class="sidebar-footer-top">
+        <span>&copy; 2027 Sebastian Schmidt</span>
+        <button type="button" class="version-badge" id="open-changelog-badge" title="Changelog anzeigen">v1.0.0</button>
+      </div>
+      <div>
+        <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener noreferrer" class="impressum-link">CC BY-NC 4.0 Lizenz (mrgoldsmitt)</a>
+      </div>
+      <div class="sidebar-footer-links">
+        <button type="button" class="impressum-link" data-mode="impressum">Impressum</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" class="impressum-link" data-mode="datenschutz">Datenschutz</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" class="impressum-link" data-mode="disclaimer">Disclaimer</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" class="impressum-link" id="open-changelog-link">Changelog</button>
+      </div>
+    </footer>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" id="main-content">
+
+    <!-- 1. Learn Section -->
+    <section id="learn-section" class="section active">
+      <h2 class="section-heading">
+        <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>Lernmodus</span>
+      </h2>
+      <div class="scenario-box">
+        <strong>Steuern einfach verstehen:</strong> Wähle links dein Wissensniveau (1 bis 4) und klappe die 7 Säulen des deutschen Steuersystems auf. Mit dem Finger kannst du die Seitenleiste jederzeit von links nach rechts hereinwischen.
+      </div>
+      <div class="learn-toolbar">
+        <button type="button" class="btn-secondary" id="learn-expand-all">Alle aufklappen</button>
+        <button type="button" class="btn-secondary" id="learn-collapse-all">Alle zuklappen</button>
+        <button type="button" class="btn-secondary" id="learn-glossary-btn" aria-expanded="false" aria-controls="glossary-box">Glossar anzeigen</button>
+      </div>
+      <div id="glossary-box" class="mnemonic-box hidden"></div>
+      <div id="learn-pillars-container"></div>
+    </section>
+
+    <!-- 2. Visualization Section -->
+    <section id="viz-section" class="section">
+      <h2 class="section-heading">
+        <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>Steuer- &amp; Brutto-Netto-Simulator</span>
+      </h2>
+      <div id="viz-root"></div>
+    </section>
+
+    <!-- 3. Stations Section -->
+    <section id="stations-section" class="section">
+      <div id="stations-container"></div>
+    </section>
+
+    <!-- 4. Quiz Section -->
+    <section id="quiz-section" class="section">
+      <div class="quiz-header">
+        <h2 class="section-heading" style="margin-bottom:0;">
+          <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Steuer-Quiz</span>
+        </h2>
+        <div class="quiz-header-badges">
+          <div class="best-badge">Bestwert: <strong id="best-score-display">–</strong></div>
+          <div class="score-badge">Punkte: <span id="score-display">0</span></div>
+        </div>
+      </div>
+      <div class="quiz-progress-track" aria-hidden="true">
+        <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+      </div>
+      <div id="quiz-container"></div>
+      <div id="quiz-end-screen" class="card hidden quiz-end-screen">
+        <h2>Quiz abgeschlossen!</h2>
+        <p style="margin:0.75rem 0;">Dein Ergebnis: <strong id="final-score" style="color:var(--primary);"></strong></p>
+        <button type="button" class="btn-primary" id="quiz-restart-btn">Neues Quiz starten</button>
+      </div>
+    </section>
+
+    <!-- 5. Tax Return Wizard Section -->
+    <section id="wizard-section" class="section">
+      <h2 class="section-heading">
+        <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
+        <span>Steuererklärungs-Assistent &amp; ELSTER</span>
+      </h2>
+      <div id="wizard-root"></div>
+    </section>
+
+    <!-- Legal: Impressum -->
+    <section id="impressum-section" class="section">
+      <h2 class="section-heading">Impressum</h2>
+      <div class="card">
+        <h3>Angaben gemäß § 5 DDG / TMG</h3>
+        <p>
+          Sebastian Schmidt<br>
+          Friedrich-List-Berufskolleg Bonn<br>
+          Plittersdorfer Straße 48<br>
+          53173 Bonn
+        </p>
+        <h3 style="margin-top:1.25rem;">Kontakt</h3>
+        <p>E-Mail: <a href="mailto:sebastian.schmidt@flb-bonn.de" class="text-link">sebastian.schmidt@flb-bonn.de</a></p>
+        <h3 style="margin-top:1.25rem;">Urheberrecht &amp; Lizenz (CC BY-NC 4.0)</h3>
+        <p>
+          Diese Anwendung wird von <strong>Sebastian Schmidt (mrgoldsmitt)</strong> unter der Lizenz
+          <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener noreferrer" class="text-link">Creative Commons Namensnennung – Nicht-kommerziell 4.0 International (CC BY-NC 4.0)</a>
+          veröffentlicht. Du darfst die Inhalte und den Code nutzen, teilen und abändern, solange du den Autor nennst und die Nutzung <strong>nicht kommerziell</strong> erfolgt.
+        </p>
+      </div>
+    </section>
+
+    <!-- Legal: Datenschutz -->
+    <section id="datenschutz-section" class="section">
+      <h2 class="section-heading">Datenschutz (DSGVO)</h2>
+      <div class="card">
+        <h3>1. Grundsatz der Datensparsamkeit</h3>
+        <p>Der Steuertrainer kann vollständig <strong>ohne Registrierung</strong> genutzt werden. Lernfortschritt, Quiz-Bestwerte, Theme-Auswahl und Entwürfe im Steuererklärungs-Assistenten werden dabei ausschließlich lokal im <code>localStorage</code> deines Browsers gespeichert.</p>
+        <h3 style="margin-top:1.1rem;">2. Zero-Knowledge End-to-End-verschlüsselter Cloud-Tresor</h3>
+        <p>Wenn du optional ein Konto im Cloud-Tresor anlegst, werden deine Steuerdaten <strong>bereits vor dem Versand in deinem Browser</strong> mit <strong>AES-256-GCM</strong> verschlüsselt (Schlüsselableitung: PBKDF2-SHA-256 mit 310.000 Iterationen + HKDF-SHA-256). Der Cloudflare-Server speichert ausschließlich den verschlüsselten Datenblob (Ciphertext + IV) sowie doppelt gehashte Authentifizierungs-Verifier. Der Entschlüsselungsschlüssel verlässt niemals den Arbeitsspeicher deines Geräts.</p>
+        <h3 style="margin-top:1.1rem;">3. Hosting &amp; Keine Tracker</h3>
+        <p>Das Hosting erfolgt über Cloudflare Workers (`steuertrainer.mrgoldsmitt.work`). Es werden keine Werbe-, Analyse- oder Tracking-Cookies eingesetzt. Das einzige optionale Cookie (<code>st_session</code>) ist technisch notwendig (<code>HttpOnly; Secure; SameSite=Strict</code>), um deine angemeldete Tresor-Sitzung aufrechtzuerhalten.</p>
+        <h3 style="margin-top:1.1rem;">4. Löschung (Art. 17 DSGVO)</h3>
+        <p>Du kannst dein Cloud-Konto und sämtliche gespeicherten verschlüsselten Daten jederzeit direkt im Dialog „Cloud-Tresor“ nach Passwortbestätigung unwiderruflich löschen.</p>
+      </div>
+    </section>
+
+    <!-- Legal: Disclaimer -->
+    <section id="disclaimer-section" class="section">
+      <h2 class="section-heading">Disclaimer &amp; Haftungsausschluss</h2>
+      <div class="card">
+        <h3>Keine Steuerberatung (§ 5 StBerG)</h3>
+        <p>Der <strong>Steuertrainer</strong> ist eine reine <strong>Lern-, Simulations- und Orientierungshilfe</strong> für Schule, Ausbildung und private Vorbereitung. Er stellt <strong>keine geschäftsmäßige Hilfeleistung in Steuersachen</strong> und keine Rechts- oder Steuerberatung im Sinne des Steuerberatungsgesetzes (StBerG) dar.</p>
+        <h3 style="margin-top:1.1rem;">Richtigkeit &amp; Aktualität</h3>
+        <p>Alle Berechnungen (§ 32a EStG 2025/2026, Pauschalen, Freibeträge, § 35a EStG) wurden sorgfältig umgesetzt, dienen jedoch ausdrücklich der Veranschaulichung. Individuelle Sonderfälle (z. B. Vermietung, komplexe Vorsorgehöchstbeträge, Auslandsbezug, Gewerbe) können zu Abweichungen vom tatsächlichen Steuerbescheid führen.</p>
+        <h3 style="margin-top:1.1rem;">Hinweis zur ELSTER-Übertragung</h3>
+        <p>Bitte prüfe alle Angaben vor einer verbindlichen Übermittlung über <a href="https://www.elster.de/eportal/start" target="_blank" rel="noopener noreferrer" class="text-link">Mein ELSTER</a> eigenverantwortlich und konsultiere bei komplexen Sachverhalten einen Steuerberater oder Lohnsteuerhilfeverein.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Native Changelog Dialog -->
+  <dialog id="changelog-dialog" class="app-dialog" closedby="any" aria-labelledby="changelog-title">
+    <div class="dialog-header">
+      <h2 id="changelog-title">Changelog &amp; Versionen</h2>
+      <form method="dialog">
+        <button type="submit" class="close-btn" aria-label="Schließen">&times;</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <article class="changelog-entry">
+        <h3>Version 1.0.0 <span class="changelog-tag">Aktuell · 01.01.2027</span></h3>
+        <ul>
+          <li><strong>Mobile-First PWA:</strong> Manifest, Service Worker (Offline-App-Shell, API strikt Network-Only), Vektor-Icons (`favicon.svg`, `icon-192.svg`, `icon-512.svg`) und Finger-Swipe-Seitenleiste von links nach rechts.</li>
+          <li><strong>7 Lerntoolbox-Themes &amp; SVG-Icon-System:</strong> Durchgängig emoji-freie Oberfläche mit hoher Kontrasthärtung.</li>
+          <li><strong>4 Wissensniveaus &amp; Lernmodule:</strong> 7 Steuer-Säulen, Glossar, kopierbare KI-Prompts, interaktiver § 32a EStG Simulator mit SVG-Kurve, 6 Übungsstationen und Quiz-Pool.</li>
+          <li><strong>Steuererklärungs-Assistent &amp; ELSTER:</strong> 6-Schritte-Assistent für 2025 &amp; 2026, automatische Pauschalen, Spar-Optimierer, Mein-ELSTER-Übertragungshelfer und XML-Export.</li>
+          <li><strong>Zero-Knowledge E2E Cloud-Tresor:</strong> PBKDF2-SHA-256 + HKDF + AES-256-GCM clientseitig auf Cloudflare Workers + KV (`TAX_VAULT`).</li>
+          <li><strong>Rechtliches &amp; Lizenz:</strong> Impressum, Datenschutz, Disclaimer und CC BY-NC 4.0 Lizenz (Autor: Sebastian Schmidt / mrgoldsmitt).</li>
+        </ul>
+      </article>
+    </div>
+    <div class="dialog-footer">
+      <form method="dialog"><button type="submit" class="btn-secondary">Schließen</button></form>
+    </div>
+  </dialog>
+
+  <!-- Native Cloud-Vault Dialog -->
+  <dialog id="vault-dialog" class="app-dialog" closedby="any" aria-labelledby="vault-title">
+    <div class="dialog-header">
+      <h2 id="vault-title">Verschlüsselter Cloud-Tresor (E2E)</h2>
+      <form method="dialog">
+        <button type="submit" class="close-btn" aria-label="Schließen">&times;</button>
+      </form>
+    </div>
+    <div class="dialog-body" id="vault-dialog-body"></div>
+  </dialog>
+
+  <script src="/icons.js?v=1.0.0"></script>
+  <script src="/crypto-vault.js?v=1.0.0"></script>
+  <script src="/tax-engine.js?v=1.0.0"></script>
+  <script src="/learn-data.js?v=1.0.0"></script>
+  <script src="/viz.js?v=1.0.0"></script>
+  <script src="/stations.js?v=1.0.0"></script>
+  <script src="/questions.js?v=1.0.0"></script>
+  <script src="/tax-wizard.js?v=1.0.0"></script>
+  <script src="/app.js?v=1.0.0"></script>
+</body>
+
+</html>

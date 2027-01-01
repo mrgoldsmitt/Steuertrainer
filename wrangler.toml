@@ -1,0 +1,16 @@
+name = "steuertrainer"
+main = "worker.js"
+compatibility_date = "2026-12-29"
+
+routes = [
+  { pattern = "steuertrainer.mrgoldsmitt.work", custom_domain = true }
+]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[kv_namespaces]]
+binding = "TAX_VAULT"
+id = "d8fd5c2932a54951bfcba5a4f534c04f"
